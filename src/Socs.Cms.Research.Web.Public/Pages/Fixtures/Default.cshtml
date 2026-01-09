@@ -1,0 +1,38 @@
+﻿@model Socs.Cms.Research.Web.Public.Pages.Fixtures.FixtureViewComponent.FixtureViewModel
+
+
+<abp-card>
+    <abp-card-header>
+        <abp-card-title class="text-center">
+            @Model.Name
+        </abp-card-title>
+    </abp-card-header>
+    <abp-card-body>
+        <abp-row>
+            <abp-column size="_5">
+                <div class="d-flex flex-row justify-content-end">
+                    <img src="/images/fixture/liverpool.png" class="team-logo"/>
+                    <p class="align-content-center ms-3 fs-2 mb-0">@Model.TeamAName</p>
+                </div>
+            </abp-column>
+            <abp-column size="_2" class="d-flex flex-row justify-content-center">
+                <div class="badge bg-success d-flex flex-row justify-content-center mt-auto mb-auto p-2">
+                    <strong class="fs-3">@Model.TeamAScore</strong>
+                    <p class="fs-3 m-0">-</p>
+                    <strong class="fs-3">@Model.TeamBScore</strong>
+                </div>
+            </abp-column>
+            <abp-column size="_5">
+                <div class="d-flex flex-row justify-content-start">
+                    <p class="align-content-center me-3 fs-2 mb-0">@Model.TeamBName</p>
+                    <img src="/images/fixture/manchester.png" class="team-logo"/>
+                </div>
+            </abp-column>
+        </abp-row>
+        <abp-row>
+            <div class="d-flex justify-content-center m-auto">
+                @Model.Stadium, @Model.Location, @Model.MatchDate.ToString("dd MMM yyyy HH:mm")
+            </div>
+        </abp-row>
+    </abp-card-body>
+</abp-card>

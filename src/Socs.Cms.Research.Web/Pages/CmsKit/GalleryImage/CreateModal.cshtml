@@ -1,0 +1,27 @@
+﻿@page
+@using Microsoft.Extensions.Localization
+@using Socs.Cms.Research.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@model Socs.Cms.Research.Web.Pages.CmsKit.GalleryImage.CreateModal
+@inject IStringLocalizer<ResearchResource> L
+@{
+    Layout = null;
+}
+
+<form asp-page="/CmsKit/GalleryImage/CreateModal">
+    <abp-modal>
+        <abp-modal-header title="@L["NewImage"].Value"></abp-modal-header>
+        <abp-modal-body>
+            <!-- Select Gallery -->
+            <abp-select asp-for="Image.GalleryId" asp-items="Model.Galleries" label="Gallery" required-symbol="true" />
+            <!-- Enter Description -->
+            <abp-input asp-for="Image.Description" label="Description *"/>
+            <!-- Upload Image -->
+            <img class="" loading="lazy" id="img-upload" alt=""/>
+            <input type="file" id="ImageFile" class="form-control" required/>
+            <!-- Hidden field for cover image id -->
+            <abp-input asp-for="Image.CoverImageMediaId" type="hidden" required/>
+        </abp-modal-body>
+        <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
+    </abp-modal>
+</form>

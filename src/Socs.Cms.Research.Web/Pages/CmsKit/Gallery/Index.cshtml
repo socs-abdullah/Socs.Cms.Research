@@ -1,0 +1,38 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using Socs.Cms.Research.Localization
+@using Socs.Cms.Research.Permissions
+@using Socs.Cms.Research.Web.Menus
+@model Socs.Cms.Research.Web.Pages.CmsKit.Gallery.Index
+@inject IStringLocalizer<ResearchResource> L
+@inject IAuthorizationService AuthorizationService
+
+@inherits Socs.Cms.Research.Web.Pages.ResearchPageBase
+
+@{
+    PageLayout.Content.Title = "Galleries";
+    PageLayout.Content.BreadCrumb.Add("CMS");
+    PageLayout.Content.MenuItemName = ResearchMenus.Gallery.GalleryMenus;
+}
+
+@section scripts{
+    <abp-script src="/Pages/CmsKit/Gallery/Index.js"></abp-script>
+    <abp-script src="/Pages/CmsKit/Gallery/CreateModal.js"></abp-script>
+}
+
+<abp-card>
+    <abp-card-body>
+        <abp-column size="_12">
+            @if (await AuthorizationService.IsGrantedAsync(ResearchPermissions.Gallery.Create))
+            {
+                <abp-button id="NewGalleryButton"
+                            text="@L["NewGallery"].Value"
+                            icon="plus"
+                            button-type="Primary"/>
+            }
+        </abp-column>
+    </abp-card-body>
+</abp-card>
+
+<abp-table id="GalleriesTable" class="nowrap"></abp-table>

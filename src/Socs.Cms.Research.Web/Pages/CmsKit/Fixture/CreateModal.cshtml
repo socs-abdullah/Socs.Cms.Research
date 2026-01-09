@@ -1,0 +1,26 @@
+﻿@page
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@model Socs.Cms.Research.Web.Pages.CmsKit.Fixture.CreateModal
+
+@{
+    Layout = null;
+}
+<form asp-page="/CmsKit/Fixture/CreateModal">
+    <abp-modal>
+        <abp-modal-header title="New Fixture"></abp-modal-header>
+        <abp-modal-body>
+            <abp-input asp-for="ViewModel.Name" />
+            <abp-input asp-for="ViewModel.Code" />
+            <abp-input asp-for="ViewModel.TeamAName" />
+            <abp-input asp-for="ViewModel.TeamBName" />
+            <abp-input asp-for="ViewModel.TeamAScore" />
+            <abp-input asp-for="ViewModel.TeamBScore" />
+            <abp-input asp-for="ViewModel.Location" />
+            <abp-input asp-for="ViewModel.Stadium" />
+            <abp-input asp-for="ViewModel.MatchDate" type="text" class="singledatepicker" value="@Model.ViewModel.MatchDate.ToString("s")"/>
+        </abp-modal-body>
+        <abp-modal-footer>
+            <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
+        </abp-modal-footer>
+    </abp-modal>
+</form>

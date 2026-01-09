@@ -1,0 +1,48 @@
+﻿@page "/galleries/{galleryId:guid}"
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Socs.Cms.Research.Localization
+@inject IHtmlLocalizer<ResearchResource> L
+@model Socs.Cms.Research.Web.Public.Pages.Gallery
+
+@functions
+{
+    private static string GetImageDetailUrl(Guid galleryId, Guid imageId)
+    {
+        return $"/galleries/{galleryId.ToString()}/details/{imageId.ToString()}";
+    }
+}
+
+@if (Model.Images.Any())
+{
+    <abp-container>
+        <abp-row gutters="true">
+            @for (var i = 0; i < Model.Images.Count; i++)
+            {
+                var image = Model.Images[i];
+
+                <abp-column size="_4">
+                    <abp-card>
+                        <abp-card-body>
+                            <a href="@GetImageDetailUrl(Model.GalleryId, image.Id)">
+                                <img src="/api/cms-kit/media/@image.CoverImageMediaId" class="card-img-top"
+                                     alt="@image.Description.TruncateWithPostfix(37, "...")"/>
+                            </a>
+                        </abp-card-body>
+                        <abp-card-footer>
+                            <div class="image-detail">
+                                <span class="me-3"><i class="fa fa-heart"></i> @image.LikeCount </span>
+                                <span class="me-3"><i class="fa fa-comment"></i> @image.CommentCount </span>
+                            </div>
+                        </abp-card-footer>
+                    </abp-card>
+                </abp-column>
+            }
+        </abp-row>
+    </abp-container>
+}
+else
+{
+    <abp-alert alert-type="Info">
+        There are no images available.
+    </abp-alert>
+}

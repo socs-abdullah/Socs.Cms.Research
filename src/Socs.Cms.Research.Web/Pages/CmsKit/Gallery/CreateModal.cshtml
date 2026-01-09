@@ -1,0 +1,20 @@
+﻿@page
+@using Microsoft.Extensions.Localization
+@using Socs.Cms.Research.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@model Socs.Cms.Research.Web.Pages.CmsKit.Gallery.CreateModal
+@inject IStringLocalizer<ResearchResource> L
+@{
+    Layout = null;
+}
+
+<form asp-page="/CmsKit/Gallery/CreateModal">
+    <abp-modal>
+        <abp-modal-header title="@L["NewGallery"].Value"></abp-modal-header>
+        <abp-modal-body>
+            <abp-input asp-for="Gallery.Title" label="Title *"/>
+            <abp-input asp-for="Gallery.Description" label="Description *"/>
+        </abp-modal-body>
+        <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)"></abp-modal-footer>
+    </abp-modal>
+</form>

@@ -1,0 +1,37 @@
+﻿@page
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.Extensions.Localization
+@using Socs.Cms.Research.Localization
+@using Socs.Cms.Research.Permissions
+@using Socs.Cms.Research.Web.Menus
+@inject IStringLocalizer<ResearchResource> L
+@inject IAuthorizationService AuthorizationService
+@model Socs.Cms.Research.Web.Pages.CmsKit.Fixture.Index
+@inherits Socs.Cms.Research.Web.Pages.ResearchPageBase
+
+@{
+    PageLayout.Content.Title = "Fixtures";
+    PageLayout.Content.BreadCrumb.Add("CMS");
+    PageLayout.Content.MenuItemName = ResearchMenus.Fixture.FixtureMenus;
+}
+
+@section scripts {
+    <abp-script src="/Pages/CmsKit/Fixture/Index.js"></abp-script>
+    <abp-script src="/Pages/CmsKit/Fixture/CreateModal.js"></abp-script>
+}
+
+<abp-card>
+    <abp-card-body>
+        <abp-column size="_12">
+            @if (await AuthorizationService.IsGrantedAsync(ResearchPermissions.Fixture.Create))
+            {
+                <abp-button id="NewFixtureButton"
+                            text="New Fixture"
+                            icon="plus"
+                            button-type="Primary"/>
+            }
+        </abp-column>
+    </abp-card-body>
+</abp-card>
+
+<abp-table id="FixturesTable" class="nowrap"></abp-table>

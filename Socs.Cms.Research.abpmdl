@@ -1,0 +1,106 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.LeptonXTheme": {
+      "version": "4.3.5",
+      "isInstalled": true
+    },
+    "Volo.Abp.TextTemplateManagement": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.Abp.LanguageManagement": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.Abp.OpenIddict.Pro": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.CmsKit.Pro": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.Saas": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.Abp.Identity.Pro": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.Abp.Account.Pro": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.Abp.PermissionManagement": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "9.3.5",
+      "isInstalled": true,
+      "creationTime": "10/17/2025 13:25:56 +00:00"
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {}
+    }
+  },
+  "packages": {
+    "Socs.Cms.Research.Application": {
+      "path": "src/Socs.Cms.Research.Application/Socs.Cms.Research.Application.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.Domain.Shared": {
+      "path": "src/Socs.Cms.Research.Domain.Shared/Socs.Cms.Research.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.Application.Contracts": {
+      "path": "src/Socs.Cms.Research.Application.Contracts/Socs.Cms.Research.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.HttpApi": {
+      "path": "src/Socs.Cms.Research.HttpApi/Socs.Cms.Research.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.HttpApi.Client": {
+      "path": "src/Socs.Cms.Research.HttpApi.Client/Socs.Cms.Research.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.Web": {
+      "path": "src/Socs.Cms.Research.Web/Socs.Cms.Research.Web.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.EntityFrameworkCore": {
+      "path": "src/Socs.Cms.Research.EntityFrameworkCore/Socs.Cms.Research.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.DbMigrator": {
+      "path": "src/Socs.Cms.Research.DbMigrator/Socs.Cms.Research.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.Web.Public": {
+      "path": "src/Socs.Cms.Research.Web.Public/Socs.Cms.Research.Web.Public.abppkg",
+      "folder": "src"
+    },
+    "Socs.Cms.Research.Domain": {
+      "path": "src/Socs.Cms.Research.Domain/Socs.Cms.Research.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}

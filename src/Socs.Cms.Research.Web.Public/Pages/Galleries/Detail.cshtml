@@ -1,0 +1,51 @@
+﻿@page "/galleries/{galleryId:guid}/details/{imageId:guid}"
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Socs.Cms.Research.Gallery
+@using Socs.Cms.Research.Localization
+@using Volo.Abp.GlobalFeatures
+@using Volo.CmsKit.GlobalFeatures
+@using Volo.CmsKit.Public.Web.Pages.CmsKit.Shared.Components.Commenting
+@using Volo.CmsKit.Public.Web.Pages.CmsKit.Shared.Components.ReactionSelection
+@inject IHtmlLocalizer<ResearchResource> L
+@model Socs.Cms.Research.Web.Public.Pages.Detail
+
+<abp-row>
+    <abp-column size="_8">
+        <abp-card>
+            <abp-card-body class="p-0">
+                <img class="rounded w-100" src="/api/cms-kit/media/@Model.Image.CoverImageMediaId"/>
+            </abp-card-body>
+        </abp-card>
+    </abp-column>
+    <abp-column size="_4">
+        <abp-card>
+            <abp-card-body>
+                <p class="mb-auto">@Model.Image.Description</p>
+                
+                <abp-row>
+                    <abp-column>
+                        @if (GlobalFeatureManager.Instance.IsEnabled<ReactionsFeature>())
+                        {
+                            @await Component.InvokeAsync(typeof(ReactionSelectionViewComponent), new
+                            {
+                                entityType = GalleryImageConsts.ImageGalleryEntityType,
+                                entityId = Model.Image.Id.ToString()
+                            });
+                        }
+                    </abp-column>
+                    <abp-column class="text-end">
+                        <small class="text-muted">Published at: @Model.Image.CreationTime.ToShortDateString()</small>
+                    </abp-column>
+                </abp-row>
+            </abp-card-body>
+        </abp-card>
+        @if (GlobalFeatureManager.Instance.IsEnabled<CommentsFeature>())
+        {
+            @await Component.InvokeAsync(typeof(CommentingViewComponent), new
+            {
+                entityType = GalleryImageConsts.ImageGalleryEntityType,
+                entityId = Model.Image.Id.ToString()
+            });
+        }
+    </abp-column>
+</abp-row>

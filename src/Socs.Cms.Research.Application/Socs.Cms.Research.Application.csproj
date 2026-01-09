@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Socs.Cms.Research</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Socs.Cms.Research.Domain\Socs.Cms.Research.Domain.csproj" />
+    <ProjectReference Include="..\Socs.Cms.Research.Application.Contracts\Socs.Cms.Research.Application.Contracts.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.PermissionManagement.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.Abp.SettingManagement.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.Abp.Account.Pro.Public.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.Abp.Account.Pro.Admin.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.Abp.Identity.Pro.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.Saas.Host.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.Abp.LanguageManagement.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.Abp.TextTemplateManagement.Application" Version="9.3.5" />
+    <PackageReference Include="Volo.CmsKit.Pro.Application" Version="9.3.5" />
+  </ItemGroup>
+
+</Project>

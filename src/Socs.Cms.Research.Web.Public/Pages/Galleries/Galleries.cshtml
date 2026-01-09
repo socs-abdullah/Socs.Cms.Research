@@ -1,0 +1,47 @@
+﻿@page "/galleries"
+@inject IHtmlLocalizer<ResearchResource> L
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Socs.Cms.Research.Localization
+@model Socs.Cms.Research.Web.Public.Pages.Galleries
+
+@functions
+{
+    public static string GetGalleryUrl(Guid galleryId)
+    {
+        return $"/galleries/{galleryId.ToString()}";
+    }
+}
+
+@if (Model.AvailableGalleries.Any())
+{
+    <abp-container>
+        <abp-row gutters="true">
+            @for (var i = 0; i < Model.AvailableGalleries.Count; i++)
+            {
+                var gallery = Model.AvailableGalleries[i];
+                
+                <abp-column size="_4">
+                    <abp-card>
+                        <abp-card-body>
+                            <abp-card-header>
+                                <abp-card-title>
+                                    @gallery.Title
+                                </abp-card-title>
+                            </abp-card-header>
+                            <abp-card-body>
+                                <p>
+                                    @gallery.Description
+                                </p>
+                            </abp-card-body>
+                            <abp-card-footer>
+                                <a class="btn btn-primary" href="@GetGalleryUrl(gallery.Id)">
+                                    View Images
+                                </a>
+                            </abp-card-footer>
+                        </abp-card-body>
+                    </abp-card>
+                </abp-column>
+            }
+        </abp-row>
+    </abp-container>
+}

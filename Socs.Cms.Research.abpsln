@@ -1,0 +1,57 @@
+{
+  "id": "4563f4d8-2e9e-4798-9bd9-12fe54745fca",
+  "creationTime": "10/17/2025 13:25:56 +00:00",
+  "template": "app",
+  "versions": {
+    "LeptonX": "4.3.5",
+    "AbpFramework": "9.3.5",
+    "AbpCommercial": "9.3.5",
+    "AbpStudio": "1.4.1",
+    "TargetDotnetFramework": "net9.0"
+  },
+  "modules": {
+    "Socs.Cms.Research": {
+      "path": "Socs.Cms.Research.abpmdl"
+    }
+  },
+  "runProfiles": {
+    "Default": {
+      "path": "etc/abp-studio/run-profiles/Default.abprun.json"
+    }
+  },
+  "options": {
+    "httpRequests": {
+      "ignoredUrls": [
+      
+      ]
+    }
+  },
+  "creatingStudioConfiguration": {
+    "template": "app",
+    "createdAbpStudioVersion": "1.4.1",
+    "tiered": "false",
+    "runInstallLibs": "true",
+    "useLocalReferences": "false",
+    "multiTenancy": "true",
+    "includeTests": "false",
+    "kubernetesConfiguration": "false",
+    "uiFramework": "mvc",
+    "mobileFramework": "none",
+    "distributedEventBus": "none",
+    "databaseProvider": "ef",
+    "runDbMigrator": "true",
+    "databaseManagementSystem": "postgresql",
+    "separateTenantSchema": "false",
+    "createInitialMigration": "true",
+    "theme": "leptonx",
+    "themeStyle": "light",
+    "themeMenuPlacement": "side",
+    "mobileFramework": "none",
+    "publicWebsite": "true",
+    "optionalModules": " TextTemplateManagement LanguageManagement",
+    "socialLogin": "false",
+    "selectedLanguages": ["English (United Kingdom)", ],
+    "defaultLanguage": "English (United Kingdom)",
+    "createCommand": "abp new Socs.Cms.Research -t app --ui-framework mvc --database-provider ef --database-management-system postgresql --theme leptonx --no-tests --public-website --without-cms-kit --dont-run-bundling --no-social-logins -no-gdpr -no-openiddict-admin-ui -no-audit-logging -no-file-management"
+  }
+}
